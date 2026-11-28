@@ -68,7 +68,6 @@ Years are graduation or program-completion years.
   - Authors: Zheng Pan, Jan Victor Dee, Xintong Han & Xuxian Zhang
   - Annals of Economics and Statistics · Conditionally Accepted
   - Finding: Chinese middle school students were more likely to exercise for at least an hour a day outside class when more of their classmates did so.
-  - Funding: Project of Philosophy and Social Sciences of Guangdong Province (GD20CYJ17); Research Start-up Funds for Outstanding Doctoral Talents of Zhongkai University of Agriculture and Engineering.
   - Citation: https://han-xintong.github.io/research/fit-classmates/citation.bib
 
 - [Nonlinear pricing in multidimensional context: An empirical analysis of energy consumption](https://han-xintong.github.io/research/nonlinear-energy-pricing/) (2023)
@@ -126,7 +125,7 @@ Years are graduation or program-completion years.
 
 ## Provenance and dates
 
-Site content last updated: 2026-11-28.
+Site content last updated: 2026-11-29.
 Profile baseline verified against institutional records: 2026-07-31.
 Education, appointments, selected grants, recognition, and academic service checked against Xintong Han's CV: 2026-09-11.
 Published-paper metadata and research descriptions have a 2026-09-11 verification baseline; individual source-check dates are listed with each paper above. The online-education abstract and citation were checked against Sage on 2026-11-20.
