@@ -34,22 +34,33 @@
   Figure.prototype.pt = function (x, y, k, g, s = 1.6) { this.x.push(x); this.y.push(y); this.k.push(k); this.g.push(g); this.s.push(s); };
   Figure.prototype.dot = function (cx, cy, s, k, g) { this.pt(cx, cy, k, g, s); };
   Figure.prototype.chain = function (pts) { for (let i = 1; i < pts.length; i++) this.lines.push([...pts[i - 1], ...pts[i]]); };
-  Figure.prototype.number = function (pts, k, star = false) { // one numeral of He Tu / Luo Shu: dots joined by a line
+  // One numeral of He Tu / Luo Shu: dots joined by a line ("chain"), a cross
+  // from the centre ("star"), or a closed ring of lines ("loop"), as in the old charts.
+  Figure.prototype.number = function (pts, k, join = "chain") {
     const g = this.groups++;
     for (const [x, y] of pts) this.dot(x, y, 3.3, k, g);
-    if (star) for (const p of pts.slice(1)) this.lines.push([...pts[0], ...p]); // five: a cross from the centre
-    else this.chain(pts);
+    if (join === "star") for (const p of pts.slice(1)) this.lines.push([...pts[0], ...p]);
+    else this.chain(join === "loop" ? [...pts, pts[0]] : pts);
   };
   const row = (n, cx, cy, s) => Array.from({ length: n }, (_, i) => [cx + (i - (n - 1) / 2) * s, cy]);
   const col = (n, cx, cy, s) => Array.from({ length: n }, (_, i) => [cx, cy + (i - (n - 1) / 2) * s]);
-  const grid = (cols, rows, cx, cy, s) => { const out = []; for (let j = 0; j < rows; j++) { const r = row(cols, cx, cy + (j - (rows - 1) / 2) * s, s); out.push(...(j % 2 ? r.reverse() : r)); } return out; };
   const parity = n => n % 2 ? 1 : 0; // odd numbers are light (yang), even dark (yin)
+  // A corner numeral of the Luo Shu: `n` dots along the diagonal toward the centre,
+  // `across` rows wide, listed in the order they are joined.
+  const radial = (n, across, cx, cy, s) => {
+    const L = Math.hypot(cx, cy), ux = -cx / L, uy = -cy / L, out = [];
+    for (let r = 0; r < across; r++) {
+      const line = Array.from({ length: n }, (_, i) => [(i - (n - 1) / 2) * s, (r - (across - 1) / 2) * s]);
+      out.push(...(r % 2 ? line.reverse() : line));
+    }
+    return out.map(([a, b]) => [ux * a - uy * b, uy * a + ux * b]);
+  };
 
   const figures = {
     hetu() { // south at the top: 2/7 south, 1/6 north, 3/8 east (left), 4/9 west (right), 5/10 centre
       const f = new Figure(), s = .085;
-      f.number([[0, 0], [0, s], [0, -s], [-s, 0], [s, 0]], 1, true);
-      f.number(row(5, 0, .22, s), 0); f.number(row(5, 0, -.22, s), 0);
+      f.number([[0, 0], [0, s], [0, -s], [-s, 0], [s, 0]], 1, "star");
+      f.number([...row(5, 0, .22, .11), ...row(5, 0, -.22, .11).reverse()], 0, "loop"); // ten: a square around the five
       f.number(row(2, 0, .44, s), 0); f.number(row(7, 0, .66, s), 1);
       f.number(row(1, 0, -.44, s), 1); f.number(row(6, 0, -.66, s), 0);
       f.number(col(3, -.44, 0, s), 1); f.number(col(8, -.66, 0, s), 0);
@@ -59,10 +70,13 @@
     luoshu() { // 4 9 2 / 3 5 7 / 8 1 6, nine at the top
       const f = new Figure(), c = .62, s = .085;
       const at = { 4: [-c, c], 9: [0, c], 2: [c, c], 3: [-c, 0], 5: [0, 0], 7: [c, 0], 8: [-c, -c], 1: [0, -c], 6: [c, -c] };
-      const shape = { 1: () => [[0, 0]], 2: () => row(2, 0, 0, s), 3: () => row(3, 0, 0, s), 4: () => grid(2, 2, 0, 0, s),
-        5: () => [[0, 0], [-s, 0], [s, 0], [0, s], [0, -s]], 6: () => grid(3, 2, 0, 0, s), 7: () => row(7, 0, 0, s * .82),
-        8: () => grid(4, 2, 0, 0, s), 9: () => row(9, 0, 0, s * .72) };
-      for (let n = 1; n <= 9; n++) f.number(shape[n]().map(([x, y]) => [x + at[n][0], y + at[n][1]]), parity(n), n === 5);
+      // Odd numerals stand on the four sides (three and seven upright); even ones sit in
+      // the corners, turned along the diagonal toward the centre, closed into rings.
+      const w = s * 1.3, shape = { 1: () => [[0, 0]], 2: () => radial(2, 1, c, c, s), 3: () => col(3, 0, 0, s), 4: () => radial(2, 2, -c, c, s),
+        5: () => [[0, 0], [-w, 0], [w, 0], [0, w], [0, -w]], 6: () => radial(3, 2, c, -c, s), 7: () => col(7, 0, 0, s * .82),
+        8: () => radial(4, 2, -c, -c, s), 9: () => row(9, 0, 0, s * .72) };
+      const join = { 4: "loop", 6: "loop", 8: "loop", 5: "star" };
+      for (let n = 1; n <= 9; n++) f.number(shape[n]().map(([x, y]) => [x + at[n][0], y + at[n][1]]), parity(n), join[n]);
       return f;
     },
     // Paper figures animate in cycles. move(t, X, Y, V, glow) places the dots for time t,
