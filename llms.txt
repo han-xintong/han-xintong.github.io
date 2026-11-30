@@ -62,7 +62,7 @@ Years are graduation or program-completion years.
   - Source: https://journals.sagepub.com/doi/10.1177/10591478251361979 (checked 2026-11-20)
   - Citation: https://han-xintong.github.io/research/online-education/citation.bib
 
-## Other Publications
+## Other Refereed Publications
 
 - [Fit classmates: The effect of peers on exercise habits in students](https://han-xintong.github.io/research/fit-classmates/)
   - Authors: Zheng Pan, Jan Victor Dee, Xintong Han & Xuxian Zhang
