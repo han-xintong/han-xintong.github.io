@@ -432,3 +432,49 @@
   build();
   wake();
 })();
+
+/* Local gold on the homepage's ink-colored text. Colored credits and links keep their own styles. */
+(() => {
+  "use strict";
+  const hero = document.querySelector(".hero");
+  if (!hero || hero.hasAttribute("data-ink-ready")) return;
+  if (!CSS.supports("background-clip", "text") && !CSS.supports("-webkit-background-clip", "text")) return;
+  const enabled = matchMedia("screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none)");
+  const fields = document.querySelectorAll([
+    ".site-header .wordmark", ".hero h1", ".hero-intro p", ".hero .profile-links a", "main h2",
+    ".publication-main h3 a", ".publication-main .authors strong", ".publication-main .takeaway",
+    ".working-paper h3", ".working-paper > p:not(.authors)", ".brief-about p"
+  ].join(","));
+  let active = null;
+  function clear() {
+    if (!active) return;
+    active.removeAttribute("data-ink-spot");
+    active.style.removeProperty("--ink-x");
+    active.style.removeProperty("--ink-y");
+    active = null;
+  }
+  function follow(event) {
+    const target = event.currentTarget;
+    const field = target.closest(".publication-main h3") || target;
+    if (!enabled.matches || event.pointerType !== "mouse" || event.buttons) {
+      clear();
+      return;
+    }
+    if (active !== field) {
+      clear();
+      active = field;
+      field.setAttribute("data-ink-spot", "");
+    }
+    const box = field.matches(".authors strong") ? null : field.getBoundingClientRect();
+    field.style.setProperty("--ink-x", (event.clientX - (box?.left ?? 0)) + "px");
+    field.style.setProperty("--ink-y", (event.clientY - (box?.top ?? 0)) + "px");
+  }
+  hero.setAttribute("data-ink-ready", "");
+  for (const field of fields) {
+    field.addEventListener("pointermove", follow, { passive: true });
+    for (const event of ["pointerleave", "pointerdown", "pointercancel"]) field.addEventListener(event, clear);
+  }
+  window.addEventListener("blur", clear);
+  window.addEventListener("scroll", clear, { passive: true });
+  enabled.addEventListener("change", clear);
+})();
