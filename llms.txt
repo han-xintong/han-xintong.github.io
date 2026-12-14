@@ -67,7 +67,7 @@ Years are graduation or program-completion years.
 
 - [Fit classmates: The effect of peers on exercise habits in students](https://han-xintong.github.io/research/fit-classmates/)
   - Authors: Zheng Pan, Jan Victor Dee, Xintong Han & Xuxian Zhang
-  - Annals of Economics and Statistics · Conditionally Accepted
+  - Annals of Economics and Statistics · forthcoming
   - Finding: Chinese middle school students were more likely to exercise for at least an hour a day outside class when more of their classmates did so.
   - Citation: https://han-xintong.github.io/research/fit-classmates/citation.bib
 
@@ -126,7 +126,7 @@ Years are graduation or program-completion years.
 
 ## Provenance and dates
 
-Site content last updated: 2026-12-10.
+Site content last updated: 2026-12-15.
 Profile baseline verified against institutional records: 2026-07-31.
 Education, appointments, selected grants, recognition, and academic service checked against Xintong Han's CV: 2026-09-11.
 Published-paper metadata and research descriptions have a 2026-09-11 verification baseline; individual source-check dates are listed with each paper above. The online-education abstract and citation were checked against Sage on 2026-11-20.
